@@ -22,7 +22,7 @@ export default function Hero({ profile, links, facts }) {
         </div>
         <div className="portrait"><div className="portrait-in">
           {profile.profileImageUrl
-            ? <Pic src={profile.profileImageUrl} alt={profile.name} fill sizes="(max-width: 800px) 240px, 420px" preload />
+            ? <Pic src={profile.profileImageUrl} alt={profile.name} fill sizes="(max-width: 800px) 240px, 400px" preload />
             : <span aria-hidden="true">{profile.name.split(" ").map(w => w[0]).join("").slice(0, 2)}</span>}
         </div></div>
       </div>
