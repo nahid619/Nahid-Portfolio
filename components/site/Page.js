@@ -11,11 +11,11 @@ export default async function Page({ children }) {
   return (
     <div className={`look-${look}`}>
       <meta name="theme-color" content={LOOKS[look].page} />
-      <Smooth />
       <a href="#main" className="skip">Skip to the content</a>
       <Header links={top} name={profile.name} />
       <main id="main">{children}</main>
       <Footer profile={profile} links={bottom} />
+      <Smooth />
     </div>
   );
 }

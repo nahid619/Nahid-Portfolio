@@ -6,7 +6,7 @@ export const PLACES = [["navbar", "Top bar"], ["hero", "Under your name"], ["foo
 
 export const PARTS = {
   experiences: {
-    title: "Experience", one: "position", add: "Add a position", hint: "The newest is first. On the home page they are the arrows of your career path.",
+    title: "Experience", one: "position", add: "Add a position", hint: "The newest is first. The last five are the arrows on the home page, with a button to all.",
     line: i => [i.role, `${i.company}, ${i.startDate || "?"} to ${i.isCurrent || !i.endDate ? "now" : i.endDate}`], picture: "companyLogoUrl",
     empty: { role: "", company: "", companyLogoUrl: "", companyLogoPublicId: "", companyUrl: "", employmentType: "Full-time", location: "", startDate: "", endDate: "", isCurrent: false, description: "", skills: "" },
     fields: [
@@ -14,7 +14,7 @@ export const PARTS = {
       ["startDate", "First month", "month", { must: true }], ["endDate", "Last month", "month", { off: d => d.isCurrent, hint: "Leave it empty when you still work there." }],
       ["isCurrent", "I work here now", "check"],
       ["employmentType", "Type", "pick", { options: JOBS }], ["location", "Location", "text"],
-      ["description", "What you did", "area", { wide: true, rows: 7 }], ["skills", "Skills, with commas between them", "commas", { wide: true }],
+      ["description", "What you did", "area", { wide: true, rows: 9, hint: "One point per line, the most important first. The home page shows the first three, and a button opens the rest. Without lines, every sentence becomes a point." }], ["skills", "Skills, with commas between them", "commas", { wide: true }],
       ["companyLogoUrl", "Company logo", "picture", { id: "companyLogoPublicId" }], ["companyUrl", "Company website", "url"],
     ],
   },

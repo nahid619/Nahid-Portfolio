@@ -16,6 +16,7 @@ const PATHS = {
   school: <><path d="m3 9 9-4 9 4-9 4Z" /><path d="M7 11.500V16c3 2.500 7 2.500 10 0v-4.500" /></>,
   link: <><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1" /><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" /></>,
   box: <><path d="M4 8h16v11H4ZM3 4.500h18V8H3Z" /><path d="M10 12h4" /></>,
+  up: <path d="M12 19V5M6 11l6-6 6 6" />,
   back: <path d="M19 12H5M11 6l-6 6 6 6" />,
   plus: <path d="M12 5v14M5 12h14" />,
   leave: <><path d="M10 5H5v14h5" /><path d="M10 12h10M16 8l4 4-4 4" /></>,

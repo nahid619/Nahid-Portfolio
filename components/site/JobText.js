@@ -1,7 +1,14 @@
+import { points } from "@/lib/points";
 import Pic from "./Pic";
 import Tags from "./Tags";
 
-export default function JobText({ job, as: Title = "h3" }) {
+const FEW = 3, TAGS = 7;
+
+/** brief: the first points only, for a card with a fixed size. onMore opens the rest. */
+export default function JobText({ job, as: Title = "h3", brief = false, onMore }) {
+  const all = points(job.description);
+  const shown = brief ? all.slice(0, FEW) : all;
+  const more = brief && (all.length > FEW || shown.some(p => p.length > 170) || job.skills.length > TAGS);
   return (
     <>
       <header className="job-head">
@@ -15,8 +22,12 @@ export default function JobText({ job, as: Title = "h3" }) {
         </div>
         <p className="job-time"><b>{job.length}</b>{job.dates}</p>
       </header>
-      {job.description && <p className="prose">{job.description}</p>}
-      <Tags items={job.skills} />
+      {shown.length === 1 && <p className="prose">{shown[0]}</p>}
+      {shown.length > 1 && <ul className="points">{shown.map((p, i) => <li key={i}><span>{p}</span></li>)}</ul>}
+      <div className="job-end">
+        <Tags items={job.skills} most={brief ? TAGS : undefined} />
+        {more && <button type="button" className="btn btn-small" onClick={onMore} aria-haspopup="dialog">{all.length > FEW ? `Read all ${all.length} points` : "Read more"}</button>}
+      </div>
     </>
   );
 }

@@ -1,4 +1,4 @@
-/* Two colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
+/* Three colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
 
 :root {
   --page: #07282e;
@@ -19,6 +19,7 @@
   --ink: #1d1503;
   --step-now: #4d3a0a;
   --mat: #1f6d7c;
+  --tile: #0d4550;
   --bad: #ffb4a6;
   --good: #9fe3b4;
   --radius: 14px;
@@ -64,6 +65,7 @@
   --ink: #04170b;
   --step-now: #0d4023;
   --mat: #34508a;
+  --tile: #1a2f58;
 }
 [data-theme="light"]:has(.look-green) {
   --page: #f6f8fc;
@@ -81,6 +83,45 @@
   --step-small: #c3cfe6;
   --main: #37d67a;
   --main-2: #22c466;
+}
+
+[data-theme]:has(.look-graphite) {
+  --page: #121417;
+  --band: #191c20;
+  --card: #22262b;
+  --card-2: #2f353c;
+  --line: #363d45;
+  --edge: #7f8b97;
+  --text: #f5f7f9;
+  --soft: #ced5dc;
+  --faint: #a2adb8;
+  --link: #8fd6ff;
+  --step: #2f353c;
+  --step-2: #3d454e;
+  --step-small: #bcc6d0;
+  --main: #57c4fb;
+  --main-2: #8ad8ff;
+  --ink: #04202e;
+  --step-now: #0a3a52;
+  --mat: #4a5a69;
+  --tile: #2f353c;
+}
+[data-theme="light"]:has(.look-graphite) {
+  --page: #f6f7f9;
+  --band: #e9ecf0;
+  --card: #ffffff;
+  --card-2: #eef1f4;
+  --line: #d1d7de;
+  --edge: #76828e;
+  --text: #15191d;
+  --soft: #434c55;
+  --faint: #59636d;
+  --link: #0b5f8f;
+  --step: #2f3943;
+  --step-2: #1f272f;
+  --step-small: #c5ced7;
+  --main: #57c4fb;
+  --main-2: #2fb0f0;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
@@ -136,7 +177,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .social { display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 10px; color: var(--text); text-decoration: none; }
 .social-pic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 9px; background: #fff; color: #0a2d33; border: 1px solid var(--line); overflow: hidden; }
 .social-pic img { width: 22px; height: 22px; object-fit: contain; }
-.social-pic.on-dark, .skill .on-dark, [data-theme="light"] .skill .on-dark { background: #0d4550; color: #fff; }
+.social-pic.on-dark, .skill .on-dark, [data-theme="light"] .skill .on-dark { background: var(--tile); color: #fff; }
 .skill .on-dark b { color: #fff; }
 .social-pic b { font-size: 0.85rem; }
 .social:hover .social-pic { border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
@@ -180,7 +221,9 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .step { --cut: 22px; position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 78px; padding: 0.7rem calc(var(--cut) + 0.4rem) 0.7rem calc(var(--cut) + 1rem); margin-right: -15px; border: 0; text-align: left; line-height: 1.25; background: var(--step); color: #fff; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, 0 100%, var(--cut) 50%); }
 .step:first-child { padding-left: 1.2rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, 0 100%); border-radius: var(--radius) 0 0 var(--radius); }
 .step:last-child { margin-right: 0; }
-.step b { display: block; font-weight: 600; }
+.step b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
+.many .step { padding-right: calc(var(--cut) + 0.1rem); font-size: 0.97rem; }
+.many .step:not(:first-child) { padding-left: calc(var(--cut) + 0.7rem); }
 .step small { font-size: 0.875rem; color: var(--step-small); }
 .step-mark { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgb(0 0 0 / 0.28); color: #fff; }
 .step-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--main); }
@@ -201,7 +244,15 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .job-time b { display: block; color: var(--text); font-size: 1.05rem; }
 .logo { position: relative; width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: #fff; }
 .logo img { object-fit: contain; }
-.logo.on-dark { background: #0d4550; }
+.logo.on-dark { background: var(--tile); }
+.points { display: grid; gap: 0.6rem; max-width: 82ch; color: var(--soft); }
+.points li { position: relative; padding-left: 1.4rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--main); rotate: 45deg; }
+.job-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; }
+.brief .points span, .a-see .points span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.brief > .prose { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.job-full { display: grid; gap: 1.4rem; }
+.job-full .job-head { padding-right: 3rem; }
 .jobs { display: grid; gap: 1.25rem; }
 
 /* Projects */
@@ -295,7 +346,8 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .problem { color: var(--bad); font-weight: 500; }
 
 /* Footer */
-.footer { border-top: 1px solid var(--line); padding-block: 2.75rem 1.75rem; }
+.footer { position: relative; padding-block: 2.75rem 1.75rem; }
+.footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--main) 30%, var(--link) 70%, transparent); }
 .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 3.5rem; color: var(--soft); }
 .footer .brand { margin-bottom: 0.6rem; }
 .footer .open-to { margin-top: 0.5rem; }
@@ -306,7 +358,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 
 /* The window for projects and certificates */
 .dialog { width: min(1440px, 100vw - 3rem); max-width: none; max-height: calc(100dvh - 3rem); margin: auto; padding: 0; border: 1px solid var(--edge); border-radius: 18px; background: var(--card); color: var(--text); overflow: hidden; }
-.dialog::backdrop { background: rgb(2 18 22 / 0.78); }
+.dialog::backdrop { background: rgb(0 0 0 / 0.72); }
 .dialog-in { display: flex; flex-direction: column; max-height: calc(100dvh - 3rem - 2px); }
 .dialog-body { overflow-y: auto; padding: clamp(1.25rem, 2.6vw, 2.25rem); overscroll-behavior: contain; }
 .dialog-foot { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 1rem clamp(1.25rem, 2.6vw, 2.25rem); border-top: 1px solid var(--line); }
@@ -342,7 +394,10 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 }
 @media (max-width: 50em) {
   .hero-in, .about, .contact, .cert-lead { grid-template-columns: minmax(0, 1fr); }
-  .portrait { order: -1; width: 190px; margin: 0.6rem 0 0 0.6rem; }
+  .portrait { order: -1; width: 210px; margin: 0.6rem auto 0; }
+  .hero-words { text-align: center; }
+  .hero-words .open-to, .hero-words .row { justify-content: center; }
+  .hero-text { margin-inline: auto; }
   .path { grid-template-columns: 1fr; gap: 0.5rem; }
   .step, .step:first-child { clip-path: none; margin: 0; border-radius: 12px; padding: 0.8rem 1rem; min-height: 64px; }
   .job-head { flex-wrap: wrap; }
@@ -350,6 +405,8 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
   .job-time b { display: inline; margin-right: 0.6rem; }
 }
 @media (max-width: 37.5em) {
+  .footer-end { padding-right: 3.5rem; }
+  .brief .points span { -webkit-line-clamp: 4; }
   .preview > :nth-child(n + 5) { display: none; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .skill { gap: 0.6rem; min-height: 62px; padding: 0.5rem; font-size: 0.95rem; }
@@ -367,6 +424,34 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
   .footer-in { flex-direction: column; }
 }
 @media (max-width: 23.75em) { .header .social { display: none; } }
+
+@media (min-width: 56.25em) {
+  .brief { height: 24rem; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .brief > .job-end:nth-child(2) { grid-row: 3; }
+  .brief .job-end { flex-wrap: nowrap; }
+  .brief .tags { flex: 1; max-height: 1.85rem; overflow: hidden; }
+  .brief .btn { flex: none; }
+}
+@media (max-width: 80em) { .many .step-mark { display: none; } }
+@media (max-width: 64em) { .step-mark { display: none; } }
+@media (max-width: 50em) { .many .step:not(:first-child) { padding: 0.8rem 1rem; } }
+@media (max-width: 37.5em) { .header-end > a:nth-of-type(n + 3) { display: none; } }
+@media (min-width: 50.001em) and (max-width: 68em) {
+  .path.many { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.5rem; }
+  .many .step, .many .step:first-child, .many .step:not(:first-child) { clip-path: none; margin: 0; border-radius: 12px; padding: 0.7rem 1rem; }
+}
+
+/* Back to the top */
+.to-top { position: fixed; right: clamp(1rem, 2.5vw, 2.25rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 15; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 0; border-radius: 50%; background: var(--main); color: var(--ink); box-shadow: 0 6px 20px rgb(0 0 0 / 0.35); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.2s, translate 0.2s, visibility 0.2s, background-color 0.15s; }
+.to-top.shown { opacity: 1; visibility: visible; translate: 0; }
+.to-top:hover { background: var(--main-2); translate: 0 -3px; }
+
+/* Scrollbars in the colours of the site, everywhere. The second rule is for Firefox. */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--band); }
+::-webkit-scrollbar-thumb { background: var(--main); border: 3px solid var(--band); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--main-2); border-width: 2px; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--main) var(--band); } }
 
 /* Lenis, the gliding wheel */
 html.lenis, html.lenis body { height: auto; }

@@ -14,7 +14,7 @@ import { tone } from "@/lib/tone";
 const nothing = () => {};
 const VIEWS = {
   projects: i => <Card project={i} onOpen={nothing} />,
-  experiences: i => <article className="job card"><JobText job={{ ...i, ...period(i) }} /></article>,
+  experiences: i => <article className="job card"><JobText job={{ ...i, ...period(i) }} brief onMore={nothing} /></article>,
   certifications: i => <CertCard cert={{ ...i, date: monthText(i.issueDate) }} onOpen={nothing} />,
   skills: i => <ul className="skills"><li className="skill"><SkillFace skill={i} /></li></ul>,
   qualifications: i => <ol className="school"><li><School entry={i} /></li></ol>,

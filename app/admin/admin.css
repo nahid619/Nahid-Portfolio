@@ -55,7 +55,7 @@
 .a-move button:hover:not(:disabled) { background: var(--card-2); color: var(--text); }
 .a-move button:disabled { opacity: 0.25; }
 .admin .nothing { padding: 1.5rem 1.1rem; }
-.a-thumb { position: relative; display: grid; place-items: center; width: 11rem; height: 7rem; flex: none; border-radius: 10px; overflow: hidden; background: #7d9799; color: #06252b; }
+.a-thumb { position: relative; display: grid; place-items: center; width: 11rem; height: 7rem; flex: none; border-radius: 10px; overflow: hidden; background: #8b9094; color: #06252b; }
 .a-thumb.small { width: 4rem; height: 2.75rem; border-radius: 7px; }
 .a-thumb:has(b, small) { background: var(--card-2); color: var(--soft); }
 .a-thumb img { object-fit: contain; }
