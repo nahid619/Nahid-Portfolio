@@ -4,13 +4,15 @@ import Path from "@/components/site/Path";
 import Projects from "@/components/site/Projects";
 import Skills from "@/components/site/Skills";
 import Certs from "@/components/site/Certs";
+import School from "@/components/site/School";
 import Social from "@/components/site/Social";
 import { ContactForm, CopyEmail } from "@/components/site/Contact";
 import Link from "next/link";
 import { getCategories, getCertifications, getExperiences, getLinks, getProfile, getProjects, getQualifications, getSkills } from "@/lib/data";
 import { period, totalMonths, words } from "@/lib/experience";
 import { withDates } from "@/lib/view";
-import { clip, SITE, titleParts } from "@/lib/site";
+import { AUTO, visibleFacts } from "@/lib/facts";
+import { clip, shortPlace, SITE, titleParts } from "@/lib/site";
 
 // Saved for a day, so the months of experience stay right. Every change in Admin makes the pages again at once.
 export const revalidate = 86400;
@@ -29,13 +31,14 @@ export default async function Home() {
   const work = jobs.map(j => ({ ...j, ...period(j) })).reverse(); // the oldest first
   const lead = certs.find(c => c.featured) ?? certs[0];
   const trailhead = profile.trailheadUrl || allLinks.find(l => /trail(head|blazer)/i.test(l.name + l.url))?.url;
-  const facts = [
-    jobs.length && { name: "Experience", value: words(totalMonths(jobs)), href: "#experience" },
-    projects.length && { name: "Projects", value: `${projects.length} published`, href: "#projects" },
-    lead && { name: "Certified", value: lead.title.replace(/^salesforce certified /i, ""), href: lead.credentialUrl || "#certifications" },
-    { name: "Works", value: profile.workNote || "Remote, with US hours overlap" },
-    trailhead && { name: "Trailhead", value: "See profile", href: trailhead },
-  ].filter(Boolean);
+  const facts = visibleFacts(profile.facts, {
+    experience: { value: jobs.length ? words(totalMonths(jobs)) : "", href: "#experience" },
+    projects: { value: projects.length ? `${projects.length} published` : "", href: "#projects" },
+    certified: { value: lead?.title.replace(/^salesforce certified /i, ""), href: lead?.credentialUrl || "#certifications" },
+    works: { value: profile.workNote || AUTO.works.from },
+    trailhead: { value: trailhead ? "See profile" : "", href: trailhead },
+    location: { value: shortPlace(profile.location) },
+  });
   const whatsapp = contactLinks.some(l => /wa\.me|whatsapp/i.test(l.url)) ? "" : profile.whatsappLink;
   const person = {
     "@context": "https://schema.org", "@type": "Person", name: profile.name, jobTitle: titleParts(profile.jobTitle)[0], url: SITE, ...(profile.email && { email: `mailto:${profile.email}` }),
@@ -77,13 +80,7 @@ export default async function Home() {
               <h2>Education</h2>
               <ol className="school">
                 {education.map(q => (
-                  <li key={q.id}>
-                    <h3>{q.title}</h3>
-                    {q.subtitle && <p>{q.subtitle}</p>}
-                    <p>{q.institution}</p>
-                    <p className="faint">{[q.period, q.detail].filter(Boolean).join(", ")}</p>
-                    {q.highlights.length > 0 && <ul>{q.highlights.map(h => <li key={h}>{h}</li>)}</ul>}
-                  </li>
+                  <li key={q.id}><School entry={q} /></li>
                 ))}
               </ol>
             </div>

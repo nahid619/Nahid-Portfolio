@@ -63,10 +63,11 @@ export default function Backup({ say }) {
   }
 
   return (
-    <div>
-      <div className="a-head"><div><h1>Backup and trash</h1><p className="faint">Pictures and the CV are not inside a backup, only their addresses.</p></div></div>
-      {problem && <p className="problem a-note" role="alert">{problem}</p>}
-      <div className="a-box">
+    <>
+      <div className="a-head"><div><h1>Backup and trash</h1><p>Pictures and the CV are not inside a backup, only their addresses.</p></div></div>
+      <div className="a-sheet two">
+      {problem && <p className="problem a-wide" role="alert">{problem}</p>}
+      <div className="a-card">
         <h2>Your own backup</h2>
         <p className="faint">One file with all entries and messages. Keep one on your computer now and then.</p>
         <div className="row">
@@ -75,22 +76,23 @@ export default function Backup({ say }) {
         </div>
       </div>
       {plan && (
-        <form className="a-box a-warn" onSubmit={e => { e.preventDefault(); run(async () => { await api("backup", "POST", plan.body); setPlan(null); }, "Restored. Your site shows it now."); }}>
+        <form className="a-card a-warn a-wide" onSubmit={e => { e.preventDefault(); run(async () => { await api("backup", "POST", plan.body); setPlan(null); }, "Restored. Your site shows it now."); }}>
           <h2>Restore {plan.name}?</h2>
           <p>All entries of the site are replaced{plan.parts ? ` (${plan.parts.join(", ")})` : ""}. Messages stay. The state of now is kept below, so you can go back.</p>
           <label>Type RESTORE to continue<input value={word} onChange={e => setWord(e.target.value)} autoComplete="off" /></label>
           <div className="row"><button type="submit" className="btn btn-main" disabled={busy || word.trim().toUpperCase() !== "RESTORE"}>{busy ? "Restoring…" : "Restore"}</button><button type="button" className="btn" onClick={() => setPlan(null)}>Cancel</button></div>
         </form>
       )}
-      <div className="a-box">
+      <div className="a-card">
         <h2>Kept by itself</h2>
         <p className="faint">Before the first change of a day, the state from before is saved. The last 7 stay.</p>
-        <ul className="a-list">{(days ?? []).map(d => <li key={d.id}><div className="a-line"><span className="a-words"><b>{d.id.startsWith("before-restore") ? "Before a restore" : "Start of the day"}, {day(d.at)}</b><small>{d.entries} entries</small></span><button type="button" className="btn btn-small" onClick={() => { setWord(""); setPlan({ name: `the state of ${day(d.at)}`, body: { day: d.id } }); window.scrollTo({ top: 0 }); }}>Restore</button></div></li>)}{days?.length === 0 && <li className="nothing">Nothing yet. The first one is made with your next change.</li>}</ul>
+        <ul className="a-list">{(days ?? []).map(d => <li key={d.id}><span className="a-words"><b>{d.id.startsWith("before-restore") ? "Before a restore" : "Start of the day"}, {day(d.at)}</b><small>{d.entries} entries</small></span><button type="button" className="btn btn-small" onClick={() => { setWord(""); setPlan({ name: `the state of ${day(d.at)}`, body: { day: d.id } }); document.querySelector(".a-sheet").scrollTo({ top: 0 }); window.scrollTo({ top: 0 }); }}>Restore</button></li>)}{days?.length === 0 && <li className="nothing">Nothing yet. The first one is made with your next change.</li>}</ul>
       </div>
-      <div className="a-box">
+      <div className="a-card">
         <h2>Trash</h2>
-        <ul className="a-list">{(trash ?? []).map(t => <li key={t.id}><div className="a-line"><span className="a-words"><b>{t.title}</b><small>Deleted {day(t.at)}, gone in {t.left} days</small></span><button type="button" className="btn btn-small" disabled={busy} onClick={() => run(() => api("trash", "POST", { id: t.id }), "It is back.")}>Bring back</button></div></li>)}{trash?.length === 0 && <li className="nothing">The trash is empty.</li>}</ul>
+        <ul className="a-list">{(trash ?? []).map(t => <li key={t.id}><span className="a-words"><b>{t.title}</b><small>Deleted {day(t.at)}, gone in {t.left} days</small></span><button type="button" className="btn btn-small" disabled={busy} onClick={() => run(() => api("trash", "POST", { id: t.id }), "It is back.")}>Bring back</button></li>)}{trash?.length === 0 && <li className="nothing">The trash is empty.</li>}</ul>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

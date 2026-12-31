@@ -1,7 +1,7 @@
 import Icon from "./Icons";
 import Pic from "./Pic";
 import Social from "./Social";
-import { shortPlace, titleParts } from "@/lib/site";
+import { titleParts } from "@/lib/site";
 
 export default function Hero({ profile, links, facts }) {
   const [role, ...more] = titleParts(profile.jobTitle);
@@ -26,10 +26,9 @@ export default function Hero({ profile, links, facts }) {
             : <span aria-hidden="true">{profile.name.split(" ").map(w => w[0]).join("").slice(0, 2)}</span>}
         </div></div>
       </div>
-      <dl className="wrap facts">
-        {facts.map(f => <div key={f.name}><dt>{f.name}</dt><dd>{f.href ? <a href={f.href} {...(/^http/.test(f.href) && { target: "_blank", rel: "noopener noreferrer" })}>{f.value}</a> : f.value}</dd></div>)}
-        <div><dt>Location</dt><dd>{shortPlace(profile.location)}</dd></div>
-      </dl>
+      {facts.length > 0 && <dl className="wrap facts">
+        {facts.map(f => <div key={f.id}><dt>{f.name}</dt><dd>{f.href ? <a href={f.href} {...(/^http/.test(f.href) && { target: "_blank", rel: "noopener noreferrer" })}>{f.value}</a> : f.value}</dd></div>)}
+      </dl>}
     </div>
   );
 }

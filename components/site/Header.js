@@ -15,7 +15,7 @@ function scrollToPart(id) {
   return !!target;
 }
 
-function ThemeButton() {
+export function ThemeButton() {
   function change() {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
@@ -70,7 +70,7 @@ export default function Header({ links = [], name }) {
     if (!home || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return; // a new tab gets the real address
     event.preventDefault();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (window.glide) window.glide(id === "top" ? 0 : window.scrollY + document.getElementById(id).getBoundingClientRect().top - 84, { duration: 1.1 }); // 84: the header
+    if (window.glide) window.glide(id === "top" ? 0 : window.scrollY + document.getElementById(id).getBoundingClientRect().top - document.querySelector(".header").offsetHeight - 16, { duration: 1.1 });
     else if (id === "top") window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     else document.getElementById(id)?.scrollIntoView({ behavior: still ? "auto" : "smooth" });
   }

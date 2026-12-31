@@ -27,3 +27,4 @@ test("dates, tabs and running jobs", () => {
   assert.equal(clean({ endDate: "" }, experiences).endDate, null);
 });
 test("nothing at all is fine too", () => assert.doesNotThrow(() => clean(null, projects)));
+test("Special and special are the same tab", () => assert.equal(clean({ category: "Special" }, projects).category, clean({ value: "Special" }, categories).value));

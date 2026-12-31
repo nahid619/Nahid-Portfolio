@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Pic from "./Pic";
+import IconPic from "./IconPic";
+
+export function SkillFace({ skill: s }) {
+  return (
+    <>
+      <span className={s.tone === "light" ? "skill-pic on-dark" : "skill-pic"}><IconPic src={s.iconUrl} size={34} letters={s.name.replace(/[^\p{L}\p{N}+#]/gu, "").slice(0, 2)} /></span>
+      {s.name}
+    </>
+  );
+}
 
 /** Cards with an icon, filtered by tab. "All" shows a skill once, also when it is in two tabs. */
 export default function Skills({ skills, tabs }) {
@@ -24,10 +33,7 @@ export default function Skills({ skills, tabs }) {
       )}
       <ul key={tab ?? "first"} className={tab === null ? "skills" : "skills picked"}>
         {shown.map((s, i) => (
-          <li key={s.id} className="skill" style={{ "--i": Math.min(i, 24) }}>
-            <span className="skill-pic">{s.iconUrl ? <Pic src={s.iconUrl} width={34} height={34} /> : <b aria-hidden="true">{s.name.replace(/[^\p{L}\p{N}+#]/gu, "").slice(0, 2)}</b>}</span>
-            {s.name}
-          </li>
+          <li key={s.id} className="skill" style={{ "--i": Math.min(i, 24) }}><SkillFace skill={s} /></li>
         ))}
       </ul>
     </>

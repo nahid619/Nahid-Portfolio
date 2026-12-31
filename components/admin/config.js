@@ -19,7 +19,7 @@ export const PARTS = {
     ],
   },
   projects: {
-    title: "Projects", one: "project", add: "Add a project", hint: "The first three of each tab are on the home page. The very first one is large.", tabs: "projects", sort: true,
+    title: "Projects", one: "project", add: "Add a project", hint: "The first one of each tab is large. Up to seven of each tab are on the home page.", tabs: "projects", sort: true,
     line: i => [i.title, i.category], picture: "projectImageUrl",
     empty: { title: "", category: "", impact: "", description: "", highlights: "", challenges: "", techStack: "", projectImageUrl: "", projectImagePublicId: "", videoUrl: "", githubUrl: "", liveUrl: "", publishedDate: "" },
     fields: [
@@ -41,7 +41,7 @@ export const PARTS = {
     ],
   },
   skills: {
-    title: "Skills", one: "skill", add: "Add a skill", hint: "On the site all skills are shown at once, grouped by tab.", tabs: "skills", sort: "tab",
+    title: "Skills", one: "skill", add: "Add a skill", hint: "Shown as cards with their icon. The tabs filter them.", tabs: "skills", sort: "tab",
     line: i => [i.name, i.category], picture: "iconUrl", empty: { name: "", category: "", iconUrl: "", iconPublicId: "" },
     fields: [["name", "Name", "text", { must: true }], ["category", "Group", "pick", { from: "tabs" }], ["iconUrl", "Icon", "picture", { id: "iconPublicId", wide: true }]],
   },

@@ -5,7 +5,7 @@ export default function JobText({ job, as: Title = "h3" }) {
   return (
     <>
       <header className="job-head">
-        {job.companyLogoUrl && <span className="logo"><Pic src={job.companyLogoUrl} fill sizes="56px" /></span>}
+        {job.companyLogoUrl && <span className={job.tone === "light" ? "logo on-dark" : "logo"}><Pic src={job.companyLogoUrl} fill sizes="56px" /></span>}
         <div>
           <Title>{job.role}</Title>
           <p>

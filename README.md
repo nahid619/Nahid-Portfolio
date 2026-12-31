@@ -14,8 +14,9 @@ My portfolio with its own Admin panel. Every text, picture, project and certific
 - Contact form, CV download, share picture for LinkedIn and WhatsApp
 
 **For me (`/admin`)**
-- Add, change, sort and delete everything
+- Add, change, sort and delete everything, with a live view of how visitors see it
 - Two colour sets for the whole site
+- The boxes on the first screen: show, hide, sort, change the text, add own ones
 - Undo after deleting, and a trash that keeps things for 30 days
 - Backup as one file, plus an automatic copy of the last 7 days with changes
 - Inbox for the messages from the contact form

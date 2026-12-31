@@ -2,13 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, upload } from "./api";
+import { Problem } from "./Entries";
 import { PictureField } from "./Form";
+import Pic from "@/components/site/Pic";
+import { AUTO, factList } from "@/lib/facts";
+import { titleParts } from "@/lib/site";
+import Facts from "./Facts";
 import { LOOKS } from "@/lib/looks";
 
-const TEXTS = ["name", "jobTitle", "heroDescription", "bio", "email", "phone", "whatsappLink", "location", "look", "available", "availableText", "workNote", "trailheadUrl"];
-const only = p => Object.fromEntries(TEXTS.map(k => [k, p[k]]));
+const TEXTS = ["name", "jobTitle", "heroDescription", "bio", "email", "phone", "whatsappLink", "location", "look", "available", "availableText"];
+const only = p => ({ ...Object.fromEntries(TEXTS.map(k => [k, p[k]])), facts: factList(p.facts) });
 
-export default function Profile({ say, onDirty }) {
+export default function Profile({ say, onDirty, onLook }) {
   const [saved, setSaved] = useState(null);
   const [draft, set] = useState(null);
   const [busy, setBusy] = useState("");
@@ -31,7 +36,7 @@ export default function Profile({ say, onDirty }) {
   }, [load]);
   useEffect(() => { onDirty(dirty); }, [dirty, onDirty]);
 
-  if (!draft) return problem ? <div className="a-note"><p className="problem">{problem}</p><button type="button" className="btn btn-small" onClick={load}>Try again</button></div> : <p className="nothing">Loading…</p>;
+  if (!draft) return problem ? <Problem text={problem} again={load} /> : <p className="a-note faint">Loading…</p>;
 
   const field = name => ({ value: draft[name], onChange: e => set(d => ({ ...d, [name]: e.target.value })) });
 
@@ -43,6 +48,7 @@ export default function Profile({ say, onDirty }) {
       const p = await api("profile", "PUT", draft);
       setSaved(p);
       set(only(p));
+      onLook(LOOKS[p.look] ? p.look : "teal");
       say("Saved. It is on your site now.");
     } catch (error) {
       setProblem(error.message);
@@ -68,43 +74,71 @@ export default function Profile({ say, onDirty }) {
     setBusy("");
   }
 
+  const [role, ...more] = titleParts(draft.jobTitle);
+  const boxes = draft.facts.filter(f => f.show);
   return (
-    <div>
-      <div className="a-head"><div><h1>Profile</h1><p className="faint">Your name, texts, photo and CV.</p></div></div>
-      <div className="a-two">
-        <div className="a-box"><PhotoBox url={saved.profileImageUrl} save={file} /></div>
-        <div className="a-box">
-          <b>CV</b>
-          <p className="faint">{saved.cvFileUrl ? "Visitors can download it." : "There is no CV yet, so the button is hidden."}</p>
-          <div className="row">
-            <label className="btn btn-small">{busy === "cv" ? "Uploading…" : saved.cvFileUrl ? "Replace the PDF" : "Upload a PDF"}<input type="file" accept="application/pdf" onChange={cv} disabled={!!busy} /></label>
-            {saved.cvFileUrl && <a className="btn btn-small" href="/api/cv-download" download>Test the download</a>}
-          </div>
+    <>
+      <div className="a-head"><div><h1>Profile and CV</h1><p>Your name, texts, photo, CV and the first screen of your site.</p></div></div>
+      <form className="a-sheet" onSubmit={save}>
+        <section className="a-card">
+          <h2>First screen</h2>
+          <label>Name<input {...field("name")} required /></label>
+          <label>Job title<input {...field("jobTitle")} required /><small>The part before | is large. The rest goes on the line below.</small></label>
+          <label>Text under your name<textarea {...field("heroDescription")} rows={5} /><small>Two or three sentences. Your job title is already above it.</small></label>
+          <label className="a-check"><input type="checkbox" checked={draft.available} onChange={e => set(d => ({ ...d, available: e.target.checked }))} />Show that I am available</label>
+          <label>Text for that<input {...field("availableText")} placeholder="Available for work" disabled={!draft.available} /></label>
+        </section>
+        <div className="a-stack">
+          <section className="a-card"><h2>Photo</h2><PhotoBox url={saved.profileImageUrl} save={file} /></section>
+          <section className="a-card">
+            <h2>CV</h2>
+            <p className="faint">{saved.cvFileUrl ? "Visitors can download it." : "There is no CV yet, so the button is hidden."}</p>
+            <div className="row">
+              <label className="btn btn-small">{busy === "cv" ? "Uploading…" : saved.cvFileUrl ? "Replace the PDF" : "Upload a PDF"}<input type="file" accept="application/pdf" onChange={cv} disabled={!!busy} /></label>
+              {saved.cvFileUrl && <a className="btn btn-small" href="/api/cv-download" download>Test the download</a>}
+            </div>
+          </section>
+          <section className="a-card">
+            <h2>Colours of the site</h2>
+            <div className="a-looks">
+              {Object.entries(LOOKS).map(([key, l]) => (
+                <label key={key}><input type="radio" name="look" value={key} checked={(draft.look || "teal") === key} onChange={field("look").onChange} /><i style={{ background: l.page }}><i style={{ background: l.step }} /><i style={{ background: l.main }} /></i>{l.name}</label>
+              ))}
+            </div>
+          </section>
         </div>
-      </div>
-      <form className="a-form" onSubmit={save}>
-        <div><label>Name<input {...field("name")} required /></label></div>
-        <div><label>Job title<input {...field("jobTitle")} required /><small className="faint">The part before | is large. The rest goes on the line below.</small></label></div>
-        <div className="wide"><label>Text under your name<textarea {...field("heroDescription")} rows={4} /><small className="faint">Two or three sentences. Your job title is already above it.</small></label></div>
-        <div className="wide"><label>About<textarea {...field("bio")} rows={9} /></label></div>
-        <fieldset className="wide a-looks">
-          <legend>Colours of the site</legend>
-          {Object.entries(LOOKS).map(([key, l]) => (
-            <label key={key}><input type="radio" name="look" value={key} checked={(draft.look || "teal") === key} onChange={field("look").onChange} /><i style={{ background: l.page }}><i style={{ background: l.step }} /><i style={{ background: l.main }} /></i>{l.name}</label>
-          ))}
-        </fieldset>
-        <div className="wide"><label className="a-check"><input type="checkbox" checked={draft.available} onChange={e => set(d => ({ ...d, available: e.target.checked }))} />Show that I am available</label></div>
-        <div><label>Text for that<input {...field("availableText")} placeholder="Available for work" disabled={!draft.available} /></label></div>
-        <div><label>How you work<input {...field("workNote")} placeholder="Remote, with US hours overlap" /></label></div>
-        <div><label>Trailhead profile<input {...field("trailheadUrl")} placeholder="https://" /></label></div>
-        <div><label>Email<input {...field("email")} type="email" /></label></div>
-        <div><label>Phone<input {...field("phone")} /></label></div>
-        <div><label>WhatsApp link<input {...field("whatsappLink")} placeholder="https://wa.me/…" /></label></div>
-        <div className="wide"><label>Location<input {...field("location")} placeholder="Rajshahi, Bangladesh" /><small className="faint">City and country are enough. Everybody can read this.</small></label></div>
-        {problem && <p className="problem wide" role="alert">{problem}</p>}
-        <div className="row wide a-stick"><button type="submit" className="btn btn-main" disabled={!!busy || !dirty}>{busy === "text" ? "Saving…" : dirty ? "Save" : "Everything is saved"}</button></div>
+        <aside className="a-see">
+          <h2>How visitors see it</h2>
+          <div inert className="a-first">
+            <span className="portrait">{saved.profileImageUrl && <span className="portrait-in"><Pic src={saved.profileImageUrl} fill sizes="140px" /></span>}</span>
+            {draft.available && <p className="open-to"><i />{draft.availableText || "Available for work"}</p>}
+            <p className="a-first-name"><small>Hi, I’m</small>{draft.name}</p>
+            <p><b>{role}</b></p>
+            {more.length > 0 && <p className="hero-more">{more.join(", ")}</p>}
+            <p className="faint">{draft.heroDescription}</p>
+            {boxes.length > 0 && <dl className="facts">{boxes.map((f, i) => <div key={i}><dt>{f.name || AUTO[f.key]?.name}</dt><dd>{f.value || (AUTO[f.key] ? "Automatic" : "")}</dd></div>)}</dl>}
+          </div>
+        </aside>
+        <Facts list={draft.facts} change={facts => set(d => ({ ...d, facts }))} />
+        <section className="a-card">
+          <h2>About you</h2>
+          <label>About<textarea {...field("bio")} rows={11} /></label>
+        </section>
+        <section className="a-card">
+          <h2>Contact</h2>
+          <label>Email<input {...field("email")} type="email" /></label>
+          <label>Phone<input {...field("phone")} /></label>
+          <label>WhatsApp link<input {...field("whatsappLink")} placeholder="https://wa.me/…" /></label>
+          <label>Location<input {...field("location")} placeholder="Rajshahi, Bangladesh" /><small>City and country are enough. Everybody can read this.</small></label>
+        </section>
+        {problem && <p className="problem a-wide" role="alert">{problem}</p>}
+        <div className={dirty ? "a-bar a-wide" : "a-bar a-wide calm"}>
+          <button type="submit" className="btn btn-main" disabled={!!busy || !dirty}>{busy === "text" ? "Saving…" : dirty ? "Save" : "Everything is saved"}</button>
+          {dirty && <button type="button" className="btn" onClick={() => window.confirm("Take back everything that is not saved yet?") && set(only(saved))}>Cancel</button>}
+          {dirty && <span className="faint">Not saved yet</span>}
+        </div>
       </form>
-    </div>
+    </>
   );
 }
 
@@ -120,7 +154,7 @@ function PhotoBox({ url, save }) {
   }
   return (
     <>
-      <PictureField label="Photo" hint="Upright works best, for example 1000 × 1250." place="profile" url={draft ?? url} busy={busy} setBusy={setBusy} onChange={change} />
+      <PictureField label="" hint="Upright works best, for example 1000 × 1250." place="profile" url={draft ?? url} busy={busy} setBusy={setBusy} onChange={change} />
       {draft !== null && draft !== url && <button type="button" className="btn btn-small" onClick={async () => { await save({ profileImageUrl: draft, profileImagePublicId: "" }); setDraft(null); }}>Use this address</button>}
     </>
   );

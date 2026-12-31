@@ -32,15 +32,15 @@ function Picture({ project, sizes, label }) {
   );
 }
 
-function Card({ project, lead, onOpen }) {
+export function Card({ project, lead, onOpen }) {
   return (
     <article className={lead ? "project card lead" : "project card"}>
-      <Picture project={project} sizes={lead ? "(max-width: 900px) 100vw, 680px" : "(max-width: 600px) 100vw, 380px"} />
+      <Picture project={project} sizes={lead ? "(max-width: 900px) 100vw, 860px" : "(max-width: 600px) 100vw, 480px"} />
       <div className="project-body">
         <h3><button type="button" onClick={onOpen} aria-haspopup="dialog">{project.title}</button></h3>
         {project.impact && <p className="impact">{project.impact}</p>}
         <p className="project-text">{project.description}</p>
-        {lead && project.highlights.length > 0 && <ul className="ticks">{project.highlights.slice(0, 4).map(h => <li key={h}><Icon name="check" size={16} />{h}</li>)}</ul>}
+        {lead && project.highlights.length > 0 && <ul className="ticks">{project.highlights.slice(0, 3).map(h => <li key={h}><Icon name="check" size={16} /><span>{h}</span></li>)}</ul>}
         <Tags items={project.techStack} most={lead ? 8 : 4} />
         <div className="row project-links"><Links project={project} /></div>
       </div>
@@ -69,7 +69,7 @@ function Details({ project: p, label }) {
 }
 
 /** The home page shows one large project and full rows of three below it. */
-const fits = n => (n < 3 ? n : n < 4 ? 3 : n < 7 ? 4 : 7);
+const fits = n => (n < 4 ? n : n < 7 ? 4 : 7);
 
 export default function Projects({ projects, tabs, preview = false }) {
   const all = useMemo(() => {
@@ -94,7 +94,7 @@ export default function Projects({ projects, tabs, preview = false }) {
       )}
       {shown.length ? (
         <div className={preview ? `projects preview n${Math.min(shown.length, 3)}` : "projects"}>
-          {shown.map((p, i) => <Card key={p.id} project={p} lead={preview && i === 0 && shown.length !== 2} onOpen={() => setPicked(p)} />)}
+          {shown.map((p, i) => <Card key={p.id} project={p} lead={preview && (i === 0 || shown.length === 2)} onOpen={() => setPicked(p)} />)}
         </div>
       ) : <p className="nothing">No projects here yet.</p>}
       {preview && projects.length > shown.length && <p className="see-all"><Link href="/projects" className="btn">See all {projects.length} projects</Link></p>}

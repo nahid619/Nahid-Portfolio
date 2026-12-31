@@ -40,7 +40,7 @@ export function PictureField({ label, hint, place, url, onChange, busy, setBusy,
     <div className="a-picture">
       <span className={round ? "a-thumb round" : "a-thumb"}>{url ? <Pic src={url} fill sizes="120px" /> : <small>None</small>}</span>
       <div>
-        <b>{label}</b>
+        {label && <b>{label}</b>}
         <div className="row">
           <label className="btn btn-small">{busy ? "Uploading…" : url ? "Replace" : "Upload"}<input type="file" accept="image/*,.svg" onChange={pick} disabled={busy} /></label>
           {url && <button type="button" className="btn btn-small" onClick={() => onChange("", "")}>Remove</button>}
@@ -76,8 +76,11 @@ function Field({ field, draft, set, tabs, place, busy, setBusy, onUpload }) {
   return <label>{label}<input {...common} type={{ month: "month", date: "date" }[kind] ?? "text"} inputMode={kind === "url" ? "url" : undefined} placeholder={kind === "url" ? "https://" : undefined} />{hint}</label>;
 }
 
-/** The form keeps what you typed until you save or cancel. Going to another browser tab changes nothing here. */
-export default function Form({ part, place, item, tabs = [], onSave, onCancel, onDirty }) {
+/**
+ * The form keeps what you typed until you save or cancel. Going to another browser tab changes nothing here.
+ * fresh: Save works from the start. Otherwise only after a change. see: draws the preview beside the form.
+ */
+export default function Form({ part, place, item, tabs = [], fresh = false, title, onSave, onCancel, onDelete, onDirty, see }) {
   const [start] = useState(() => {
     const draft = toDraft(item ?? part.empty, part);
     if ("category" in draft && !draft.category) draft.category = tabs.find(t => t.value)?.value ?? "";
@@ -87,41 +90,48 @@ export default function Form({ part, place, item, tabs = [], onSave, onCancel, o
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState("");
-  const fresh = useRef([]); // uploaded, but not saved yet
-  const dirty = draft !== start && JSON.stringify(draft) !== JSON.stringify(start);
+  const files = useRef({ sent: [], keep: [] }); // uploaded here, and those of them that were saved
+  const dirty = JSON.stringify(draft) !== JSON.stringify(start);
+  const tell = useRef(onDirty);
 
-  useEffect(() => { onDirty(dirty); }, [dirty, onDirty]);
-  useEffect(() => () => onDirty(false), [onDirty]);
-
-  const drop = keep => fresh.current.filter(id => id && id !== keep).forEach(id => api("upload", "DELETE", { publicId: id }).catch(() => {}));
+  useEffect(() => { tell.current = onDirty; });
+  useEffect(() => { tell.current(dirty); }, [dirty]);
+  useEffect(() => {
+    const mine = files.current;
+    return () => { // left without saving: the new files are not needed
+      tell.current(false);
+      mine.sent.filter(id => id && !mine.keep.includes(id)).forEach(id => api("upload", "DELETE", { publicId: id }).catch(() => {}));
+    };
+  }, []);
 
   async function save(event) {
     event.preventDefault();
     setSaving(true);
     setProblem("");
+    files.current.keep = part.fields.filter(f => f[2] === "picture").map(f => draft[f[3].id]);
     try {
       await onSave(toBody(draft, part));
-      const pictures = part.fields.filter(f => f[2] === "picture").map(f => draft[f[3].id]);
-      drop(pictures[0]);
     } catch (error) {
+      files.current.keep = [];
       setProblem(error.message);
-      setSaving(false);
     }
-  }
-  function cancel() {
-    if (dirty && !window.confirm("Leave without saving? What you typed here is lost.")) return;
-    drop();
-    onCancel();
+    setSaving(false);
   }
 
   return (
-    <form className="a-form" onSubmit={save}>
-      {part.fields.map(f => <div key={f[0]} className={f[3]?.wide ? "wide" : undefined}><Field field={f} draft={draft} set={set} tabs={tabs} place={place} busy={busy} setBusy={setBusy} onUpload={id => fresh.current.push(id)} /></div>)}
-      {problem && <p className="problem wide" role="alert">{problem}</p>}
-      <div className="row wide">
-        <button type="submit" className="btn btn-main" disabled={saving || busy}>{saving ? "Saving…" : "Save"}</button>
-        <button type="button" className="btn" onClick={cancel} disabled={saving}>Cancel</button>
-      </div>
-    </form>
+    <div className={see ? "a-desk" : undefined}>
+      <form className="a-form" onSubmit={save}>
+        {title && <h2 className="wide">{title}</h2>}
+        {part.fields.map(f => <div key={f[0]} className={f[3]?.wide ? "wide" : undefined}><Field field={f} draft={draft} set={set} tabs={tabs} place={place} busy={busy} setBusy={setBusy} onUpload={id => files.current.sent.push(id)} /></div>)}
+        {problem && <p className="problem wide" role="alert">{problem}</p>}
+        <div className="a-bar wide">
+          <button type="submit" className="btn btn-main" disabled={saving || busy || !(dirty || fresh)}>{saving ? "Saving…" : "Save"}</button>
+          {(dirty || fresh) && <button type="button" className="btn" onClick={() => (!dirty || window.confirm("Leave without saving? What you typed here is lost.")) && onCancel()} disabled={saving}>Cancel</button>}
+          {dirty && <span className="faint">Not saved yet</span>}
+          {onDelete && <button type="button" className="btn a-del" onClick={onDelete} disabled={saving}>Delete</button>}
+        </div>
+      </form>
+      {see?.(toBody(draft, part))}
+    </div>
   );
 }

@@ -13,6 +13,15 @@ function Picture({ cert, sizes, alt = "" }) {
 
 const about = c => [c.issuer, c.date && `issued ${c.date}`].filter(Boolean).join(", ");
 
+export function CertCard({ cert, onOpen }) {
+  return (
+    <button type="button" className="cert" onClick={onOpen} aria-haspopup="dialog">
+      <Picture cert={cert} sizes="(max-width: 600px) 40vw, 260px" />
+      <span><b>{cert.title}</b><small>{about(cert)}</small></span>
+    </button>
+  );
+}
+
 export default function Certs({ certs, preview = false }) {
   const [picked, setPicked] = useState(null);
   const lead = certs.find(c => c.featured) ?? certs[0];
@@ -39,10 +48,7 @@ export default function Certs({ certs, preview = false }) {
         <ul className="certs">
           {shown.map(c => (
             <li key={c.id}>
-              <button type="button" className="cert" onClick={() => setPicked(c)} aria-haspopup="dialog">
-                <Picture cert={c} sizes="(max-width: 600px) 40vw, 260px" />
-                <span><b>{c.title}</b><small>{about(c)}</small></span>
-              </button>
+              <CertCard cert={c} onOpen={() => setPicked(c)} />
             </li>
           ))}
         </ul>
