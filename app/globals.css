@@ -1,4 +1,4 @@
-/* Three colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
+/* Four colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
 
 :root {
   --page: #07282e;
@@ -85,43 +85,88 @@
   --main-2: #22c466;
 }
 
-[data-theme]:has(.look-graphite) {
-  --page: #121417;
-  --band: #191c20;
-  --card: #22262b;
-  --card-2: #2f353c;
-  --line: #363d45;
-  --edge: #7f8b97;
-  --text: #f5f7f9;
-  --soft: #ced5dc;
-  --faint: #a2adb8;
-  --link: #8fd6ff;
-  --step: #2f353c;
-  --step-2: #3d454e;
-  --step-small: #bcc6d0;
-  --main: #57c4fb;
-  --main-2: #8ad8ff;
-  --ink: #04202e;
-  --step-now: #0a3a52;
-  --mat: #4a5a69;
-  --tile: #2f353c;
+[data-theme]:has(.look-forest) {
+  --page: #141b12;
+  --band: #1b2418;
+  --card: #24301e;
+  --card-2: #34452a;
+  --line: #3a4c30;
+  --edge: #86a070;
+  --text: #f8f3e6;
+  --soft: #d6dcc9;
+  --faint: #a9b69b;
+  --link: #a9cb84;
+  --step: #34452a;
+  --step-2: #41572f;
+  --step-small: #d6dcc9;
+  --main: #ebd5ab;
+  --main-2: #f6e6c6;
+  --ink: #232a14;
+  --step-now: #51492c;
+  --mat: #628141;
+  --tile: #34452a;
 }
-[data-theme="light"]:has(.look-graphite) {
-  --page: #f6f7f9;
-  --band: #e9ecf0;
+[data-theme="light"]:has(.look-forest) {
+  --page: #f7f5ec;
+  --band: #edebdc;
+  --card: #fffdf7;
+  --card-2: #f3f1e4;
+  --line: #d9d6c1;
+  --edge: #7f8365;
+  --text: #1b2414;
+  --soft: #45503a;
+  --faint: #5c664f;
+  --link: #3f6a22;
+  --step: #2c3f22;
+  --step-2: #1b2a14;
+  --step-small: #cfdabf;
+  --main: #4b7a29;
+  --main-2: #3c6620;
+  --ink: #fffdf2;
+  --step-now: #f4f9ea;
+  --mat: #628141;
+  --tile: #2c3f22;
+}
+
+[data-theme]:has(.look-lime) {
+  --page: #0a0c09;
+  --band: #121510;
+  --card: #1b1f1a;
+  --card-2: #2d3f0e;
+  --line: #333b2c;
+  --edge: #7f8d6c;
+  --text: #f5f8ef;
+  --soft: #d2d9c8;
+  --faint: #a2ad95;
+  --link: #b9dc5c;
+  --step: #2d3f0e;
+  --step-2: #3c5314;
+  --step-small: #d2d9c8;
+  --main: #a4cc33;
+  --main-2: #bce052;
+  --ink: #141a04;
+  --step-now: #2b3a06;
+  --mat: #4d6a16;
+  --tile: #2d3f0e;
+}
+[data-theme="light"]:has(.look-lime) {
+  --page: #f7f8f3;
+  --band: #ebeee1;
   --card: #ffffff;
-  --card-2: #eef1f4;
-  --line: #d1d7de;
-  --edge: #76828e;
-  --text: #15191d;
-  --soft: #434c55;
-  --faint: #59636d;
-  --link: #0b5f8f;
-  --step: #2f3943;
-  --step-2: #1f272f;
-  --step-small: #c5ced7;
-  --main: #57c4fb;
-  --main-2: #2fb0f0;
+  --card-2: #f1f4e8;
+  --line: #d5dac6;
+  --edge: #7a8468;
+  --text: #12160c;
+  --soft: #424a37;
+  --faint: #58614c;
+  --link: #4b6600;
+  --step: #1f2519;
+  --step-2: #12160c;
+  --step-small: #c5ceb5;
+  --main: #a4cc33;
+  --main-2: #93bb22;
+  --mat: #55701f;
+  --tile: #2d3f0e;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
@@ -200,8 +245,8 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .portrait::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--main); border-radius: 46% 54% 42% 58% / 56% 44% 56% 44%; transform: scale(1.06) rotate(-8deg); opacity: 0.55; }
 .portrait img { object-fit: cover; }
 .portrait span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 6rem/1 var(--head), sans-serif; color: var(--ink); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin-top: clamp(2.25rem, 5vw, 4rem); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.facts div { background: var(--card); padding: 0.95rem 1.15rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 1px; margin-top: clamp(2.25rem, 5vw, 4rem); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.facts div { flex: 1 1 10.5rem; background: var(--card); padding: 0.95rem 1.15rem; }
 .facts dt { color: var(--faint); font-size: 0.9rem; }
 .facts dd { font-weight: 600; line-height: 1.35; }
 .facts a { color: inherit; text-decoration-color: var(--edge); }
@@ -296,9 +341,9 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 @media (min-width: 75em) and (max-width: 87.5em) { .lead .ticks li:nth-child(n + 3) { display: none; } }
 
 /* Certificates */
-.cert-lead { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); overflow: hidden; }
-.cert-lead > button { display: grid; border: 0; padding: 0; background: var(--mat); }
-.cert-lead .cert-pic { min-height: 100%; }
+.cert-lead { display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 1fr); overflow: hidden; }
+.cert-lead > button { position: relative; min-height: clamp(16rem, 27vw, 23rem); border: 0; padding: 0; background: var(--mat); }
+.cert-lead .cert-pic { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
 .cert-lead > div { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); }
 .cert-lead h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .cert-lead .row { margin-top: 0.4rem; }
@@ -393,7 +438,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
   .details, .cert-details { grid-template-columns: 1fr; }
 }
 @media (max-width: 50em) {
-  .hero-in, .about, .contact, .cert-lead { grid-template-columns: minmax(0, 1fr); }
+  .hero-in, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   .portrait { order: -1; width: 210px; margin: 0.6rem auto 0; }
   .hero-words { text-align: center; }
   .hero-words .open-to, .hero-words .row { justify-content: center; }
@@ -414,8 +459,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
   .skill-pic img { width: 28px; height: 28px; }
   .form-two { grid-template-columns: 1fr; }
   .hero .btn { flex: 1 1 100%; }
-  .facts { grid-template-columns: 1fr 1fr; }
-  .facts div:last-child:nth-child(odd) { grid-column: span 2; }
+  .facts div { flex-basis: 40%; }
   .form .btn, .see-all .btn { width: 100%; }
   .dialog { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
   .dialog-in { height: 100dvh; max-height: none; }
@@ -439,6 +483,30 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 @media (min-width: 50.001em) and (max-width: 68em) {
   .path.many { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.5rem; }
   .many .step, .many .step:first-child, .many .step:not(:first-child) { clip-path: none; margin: 0; border-radius: 12px; padding: 0.7rem 1rem; }
+}
+
+/* Half a screen and tablets: two cards beside each other, the large project across both */
+@media (max-width: 56.3124em) { .lead .ticks { display: none; } }
+@media (min-width: 44.001em) and (max-width: 56.3124em) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lead { grid-column: 1 / -1; flex-direction: row; height: 18.5rem; }
+  .lead .project-pic { width: 46%; flex: none; align-self: center; margin-left: 1.2rem; border-radius: 10px; }
+  .lead .project-body { min-width: 0; justify-content: center; padding: 1.2rem 1.4rem; }
+  .lead .project-body > * { flex: none; }
+  .lead .project-links { margin-top: 0; }
+  .lead h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lead .project-text { -webkit-line-clamp: 3; }
+  .lead .impact { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lead .tags { max-height: 1.85rem; overflow: hidden; }
+  .preview > :nth-child(4):last-child { display: none; }
+}
+@media (min-width: 50.001em) and (max-width: 64em) {
+  .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); }
+  .facts div { flex-basis: 13rem; }
+}
+@media (max-width: 37.5em) {
+  .cert-lead { grid-template-columns: minmax(0, 1fr); }
+  .cert-lead > button { min-height: 62vw; }
 }
 
 /* Back to the top */
@@ -482,7 +550,7 @@ html.lenis, html.lenis body { height: auto; }
     .preview .project, .part.first .project { animation: lift linear both; animation-timeline: view(); animation-range: entry 0px entry 300px; }
     .preview .project-pic img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px cover 60%; }
     .skills:not(.picked) .skill { animation: pop linear both; animation-timeline: view(); animation-range: entry 0px entry 150px; }
-    .portrait { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .hero .portrait { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
     .read { display: block; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--main); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
     .dialog * { animation: none; }
   }

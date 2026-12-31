@@ -134,8 +134,8 @@ fieldset .a-check:has(:checked) { background: var(--card-2); border-color: var(-
 .a-first .portrait { display: block; width: 8.5rem; margin: 0.4rem 0 1rem 0.4rem; }
 .a-first-name { font: 800 2.5rem/1 var(--head), sans-serif; letter-spacing: -0.04em; }
 .a-first-name small { display: block; margin-bottom: 0.4rem; font-size: 1.1rem; font-weight: 600; letter-spacing: 0; color: var(--soft); }
-.a-first .facts { grid-template-columns: 1fr 1fr; margin-top: 0.9rem; }
-.a-first .facts div { padding: 0.6rem 0.8rem; }
+.a-first .facts { margin-top: 0.9rem; }
+.a-first .facts div { flex-basis: 40%; padding: 0.6rem 0.8rem; }
 
 .a-looks { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .a-looks label { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 1rem 0.6rem 0.8rem; border: 1px solid var(--edge); border-radius: 10px; cursor: pointer; font-weight: 600; }
@@ -186,6 +186,11 @@ fieldset .a-check:has(:checked) { background: var(--card-2); border-color: var(-
   .a-edit { overflow: visible; }
   .a-back { display: inline-flex; margin: 1.1rem 0 0 2rem; }
   .a-sheet { overflow: visible; }
+}
+@media (min-width: 47.001em) and (max-width: 62em) {
+  .a-facts li { grid-template-columns: auto minmax(0, 3fr) minmax(0, 6fr) auto; row-gap: 0.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); }
+  .a-facts li > input:nth-of-type(3) { grid-column: 2 / 4; grid-row: 2; }
+  .a-facts .a-move { grid-column: 4; grid-row: 1; }
 }
 @media (max-width: 47em) {
   .a-head, .a-form, .a-see, .a-tablist, .a-message { padding-inline: 1rem; }
