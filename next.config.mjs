@@ -1,21 +1,22 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["192.168.0.104"],
+  poweredByHeader: false,
   images: {
-    // Allow SVG files from Cloudinary (needed for skill icons)
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'none'; script-src 'none'; sandbox;",
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-    ],
+    // SVG icons are shown as they are and never go through the image optimizer
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
-  experimental: {
-    serverActions: {
-      bodySizeLimit: "10mb",
-    },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
   },
 };
 

@@ -1,38 +1,20 @@
-// app/layout.js
-import { Poppins } from "next/font/google";
-import AuthProvider from "./AuthProvider";
+import localFont from "next/font/local";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
+const head = localFont({ src: "../assets/fonts/bricolage.woff2", weight: "200 800", variable: "--head", display: "swap" });
+const body = localFont({ src: "../assets/fonts/instrument.woff2", weight: "400 700", variable: "--body", display: "swap" });
 
-// metadataBase turns relative URLs (og:url, the generated og:image) into
-// absolute ones, which LinkedIn / WhatsApp / Slack previews require.
-// The old og:url pointed at nahid-hasan-00619.vercel.app — the previous
-// static site — so shared links previewed the wrong domain.
-// Set NEXT_PUBLIC_SITE_URL in Vercel if you add a custom domain.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://nahidhasan00619.vercel.app");
+export const metadata = { metadataBase: new URL(SITE), title: "Nahid Hasan" };
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Nahid Hasan — Salesforce Technical Consultant",
-  description:
-    "Salesforce Technical Consultant and Certified Agentforce Specialist. Flow Builder automation, Apex, LWC, end-to-end QA and API testing.",
-};
+// Runs before the first paint, so a visitor with the light theme never sees a dark flash
+const THEME = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body>
-        <AuthProvider>{children}</AuthProvider>
-      </body>
+    <html lang="en" data-theme="dark" className={`${head.variable} ${body.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head>
+      <body>{children}</body>
     </html>
   );
 }
