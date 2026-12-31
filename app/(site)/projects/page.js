@@ -14,5 +14,6 @@ export async function generateMetadata() {
 
 export default async function AllProjects() {
   const [projects, tabs] = await Promise.all([getProjects(), getCategories("projects")]);
-  return <Page><section className="part first"><div className="wrap"><h1>Projects</h1><Projects projects={withDates(projects)} tabs={tabs} /></div></section></Page>;
+  return <Page><section className="part first"><div className="wrap"><h1>Projects</h1><h2 className="unseen">All of them</h2>
+          <Projects projects={withDates(projects)} tabs={tabs} /></div></section></Page>;
 }

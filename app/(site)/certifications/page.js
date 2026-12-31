@@ -14,5 +14,6 @@ export async function generateMetadata() {
 
 export default async function AllCertifications() {
   const certs = await getCertifications();
-  return <Page><section className="part first"><div className="wrap"><h1>Certifications</h1><Certs certs={withDates(certs)} /></div></section></Page>;
+  return <Page><section className="part first"><div className="wrap"><h1>Certifications</h1><h2 className="unseen">All of them</h2>
+          <Certs certs={withDates(certs)} /></div></section></Page>;
 }

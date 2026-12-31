@@ -80,7 +80,7 @@ export default function Header({ links = [], name }) {
     <header className="header">
       <i className="read" aria-hidden="true" />
       <div className="wrap header-in">
-        <Link href="/" className="brand" aria-label={`${name}, home`} onClick={e => go(e, "top")}>{first}<i aria-hidden="true" />{rest.join(" ")}</Link>
+        <Link href="/" className="brand" aria-label={`${name}, home`} onClick={e => go(e, "top")}>{first}<i aria-hidden="true" /><span className="gap"> </span>{rest.join(" ")}</Link>
         <nav id="menu" className={open ? "nav open" : "nav"} aria-label="Main">
           {NAV.map(n => (
             <Link key={n.id} href={`/#${n.id}`} onClick={e => go(e, n.id)} aria-current={active === n.id ? "true" : undefined}>{n.label}</Link>

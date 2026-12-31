@@ -1,4 +1,4 @@
-/* Four colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
+/* Three colour sets, chosen in Admin → Profile. Teal and mango: Rajshahi is known for its silk and its mangoes. */
 
 :root {
   --page: #07282e;
@@ -46,6 +46,47 @@
   color-scheme: light;
 }
 
+[data-theme]:has(.look-slate) {
+  --page: #18222d;
+  --band: #1d2935;
+  --card: #263544;
+  --card-2: #334659;
+  --line: #3b4f63;
+  --edge: #7f99ae;
+  --text: #f4f8fb;
+  --soft: #cfdae4;
+  --faint: #a9bac9;
+  --link: #8edbe6;
+  --step: #334659;
+  --step-2: #41586e;
+  --step-small: #cfdae4;
+  --main: #56c9d3;
+  --main-2: #82dce3;
+  --ink: #04252a;
+  --step-now: #0a3a40;
+  --mat: #4f7c93;
+  --tile: #334659;
+}
+[data-theme="light"]:has(.look-slate) {
+  --page: #f5f8fa;
+  --band: #e6edf2;
+  --card: #ffffff;
+  --card-2: #ecf2f6;
+  --line: #cbd8e2;
+  --edge: #6f879a;
+  --text: #14202b;
+  --soft: #3d4f5f;
+  --faint: #546778;
+  --link: #08636e;
+  --step: #2c3e50;
+  --step-2: #1d2935;
+  --step-small: #c6d5e1;
+  --main: #56c9d3;
+  --main-2: #35b3be;
+  --mat: #4f7c93;
+  --tile: #2c3e50;
+}
+
 [data-theme]:has(.look-green) {
   --page: #0a1222;
   --band: #0e192e;
@@ -85,94 +126,11 @@
   --main-2: #22c466;
 }
 
-[data-theme]:has(.look-forest) {
-  --page: #141b12;
-  --band: #1b2418;
-  --card: #24301e;
-  --card-2: #34452a;
-  --line: #3a4c30;
-  --edge: #86a070;
-  --text: #f8f3e6;
-  --soft: #d6dcc9;
-  --faint: #a9b69b;
-  --link: #a9cb84;
-  --step: #34452a;
-  --step-2: #41572f;
-  --step-small: #d6dcc9;
-  --main: #ebd5ab;
-  --main-2: #f6e6c6;
-  --ink: #232a14;
-  --step-now: #51492c;
-  --mat: #628141;
-  --tile: #34452a;
-}
-[data-theme="light"]:has(.look-forest) {
-  --page: #f7f5ec;
-  --band: #edebdc;
-  --card: #fffdf7;
-  --card-2: #f3f1e4;
-  --line: #d9d6c1;
-  --edge: #7f8365;
-  --text: #1b2414;
-  --soft: #45503a;
-  --faint: #5c664f;
-  --link: #3f6a22;
-  --step: #2c3f22;
-  --step-2: #1b2a14;
-  --step-small: #cfdabf;
-  --main: #4b7a29;
-  --main-2: #3c6620;
-  --ink: #fffdf2;
-  --step-now: #f4f9ea;
-  --mat: #628141;
-  --tile: #2c3f22;
-}
-
-[data-theme]:has(.look-lime) {
-  --page: #0a0c09;
-  --band: #121510;
-  --card: #1b1f1a;
-  --card-2: #2d3f0e;
-  --line: #333b2c;
-  --edge: #7f8d6c;
-  --text: #f5f8ef;
-  --soft: #d2d9c8;
-  --faint: #a2ad95;
-  --link: #b9dc5c;
-  --step: #2d3f0e;
-  --step-2: #3c5314;
-  --step-small: #d2d9c8;
-  --main: #a4cc33;
-  --main-2: #bce052;
-  --ink: #141a04;
-  --step-now: #2b3a06;
-  --mat: #4d6a16;
-  --tile: #2d3f0e;
-}
-[data-theme="light"]:has(.look-lime) {
-  --page: #f7f8f3;
-  --band: #ebeee1;
-  --card: #ffffff;
-  --card-2: #f1f4e8;
-  --line: #d5dac6;
-  --edge: #7a8468;
-  --text: #12160c;
-  --soft: #424a37;
-  --faint: #58614c;
-  --link: #4b6600;
-  --step: #1f2519;
-  --step-2: #12160c;
-  --step-small: #c5ceb5;
-  --main: #a4cc33;
-  --main-2: #93bb22;
-  --mat: #55701f;
-  --tile: #2d3f0e;
-}
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { scroll-padding-top: 5.25rem; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 main { overflow-x: clip; }
+:is(main, .footer) :is(h1, h2, h3, p, li, dd, b) { overflow-wrap: anywhere; min-width: 0; }
 body { background: var(--page); color: var(--text); font: 400 1.0625rem/1.6 var(--body), system-ui, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 ul, ol { list-style: none; padding: 0; }
@@ -210,7 +168,9 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; background: var(--page); border-bottom: 1px solid var(--line); }
 .header-in { display: flex; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
-.brand { font: 700 1.2rem/1 var(--head), sans-serif; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; }
+.brand .gap { font-size: 0; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.brand { font: 700 1.2rem/1 var(--head), sans-serif; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; min-width: 0; padding-block: 0.25em; overflow: hidden; text-overflow: ellipsis; }
 .brand i { display: inline-block; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--main); margin-inline: 0.1em; }
 .nav { display: flex; gap: 0.15rem; margin-inline: auto; }
 .nav a { padding: 0.5rem 0.8rem; border-radius: 8px; color: var(--soft); text-decoration: none; font-weight: 500; font-size: 1rem; }
@@ -394,7 +354,9 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .footer { position: relative; padding-block: 2.75rem 1.75rem; }
 .footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--main) 30%, var(--link) 70%, transparent); }
 .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 3.5rem; color: var(--soft); }
-.footer .brand { margin-bottom: 0.6rem; }
+.footer .brand { margin-bottom: 0.6rem; white-space: normal; line-height: 1.2; }
+.footer-in > * { min-width: 0; max-width: 100%; }
+.facts div { min-width: 0; }
 .footer .open-to { margin-top: 0.5rem; }
 .footer nav { display: grid; grid-template-columns: auto auto; gap: 0.35rem 2.25rem; align-content: start; }
 .footer nav a { color: var(--soft); }
@@ -480,6 +442,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 @media (max-width: 64em) { .step-mark { display: none; } }
 @media (max-width: 50em) { .many .step:not(:first-child) { padding: 0.8rem 1rem; } }
 @media (max-width: 37.5em) { .header-end > a:nth-of-type(n + 3) { display: none; } }
+@media (max-width: 20em) { .footer-links { grid-template-columns: 1fr; } }
 @media (min-width: 50.001em) and (max-width: 68em) {
   .path.many { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.5rem; }
   .many .step, .many .step:first-child, .many .step:not(:first-child) { clip-path: none; margin: 0; border-radius: 12px; padding: 0.7rem 1rem; }
@@ -556,7 +519,7 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
-@keyframes lift { from { opacity: 0.15; transform: translateY(70px) scale(0.96); } }
+@keyframes lift { from { transform: translateY(70px) scale(0.96); } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.9); } }
 @keyframes settle { from { scale: 1.14; } }
 @keyframes fill { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px); } }

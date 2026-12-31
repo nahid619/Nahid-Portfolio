@@ -10,7 +10,7 @@ import Tags from "./Tags";
 /** What the second button does depends on where it leads. */
 function liveLabel(address) {
   if (/github\.com\/.+\/releases/i.test(address)) return "Download";
-  if (/linkedin\.com|docs\.google\.com|drive\.google\.com/i.test(address)) return "See more";
+  if (/linkedin\.com|docs\.google\.com|drive\.google\.com/i.test(address)) return "Project page";
   return "Open live";
 }
 

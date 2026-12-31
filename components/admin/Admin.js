@@ -57,7 +57,7 @@ export default function Admin({ look: first }) {
         <b>{MENU.find(([id]) => id === at)[1]}</b>
       </header>
       {menu && <button type="button" className="a-shade" onClick={() => setMenu(false)} aria-label="Close the menu" />}
-      <aside className={menu ? "a-side open" : "a-side"}>
+      <aside aria-label="Side menu" className={menu ? "a-side open" : "a-side"}>
         <p className="a-brand"><b className="brand">Nahid<i aria-hidden="true" />Hasan</b><span>Admin</span></p>
         <nav className="a-nav" aria-label="Admin">
           {MENU.map(([id, title]) => (

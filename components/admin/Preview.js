@@ -32,7 +32,7 @@ export default function Preview({ name, draft }) {
     return () => { here = false; };
   }, [icon]);
   return (
-    <aside className="a-see">
+    <aside className="a-see" aria-label="Preview">
       <h2>How visitors see it</h2>
       <div inert>{VIEWS[name]({ ...item, id: "preview", tone: seen.icon === icon ? seen.tone : "" })}</div>
     </aside>

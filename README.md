@@ -15,7 +15,7 @@ My portfolio with its own Admin panel. Every text, picture, project and certific
 
 **For me (`/admin`)**
 - Add, change, sort and delete everything, with a live view of how visitors see it
-- Four colour sets for the whole site
+- Three colour sets for the whole site
 - The boxes on the first screen: show, hide, sort, change the text, add own ones
 - Undo after deleting, and a trash that keeps things for 30 days
 - Backup as one file, plus an automatic copy of the last 7 days with changes
@@ -64,7 +64,7 @@ The database fills itself through the Admin panel. There is no script that write
 | `app/admin` | Login and Admin panel |
 | `app/api` | Server routes. All need the login, except the contact form and the CV |
 | `components/site`, `components/admin` | Parts of the pages |
-| `app/globals.css` | All styles. The four colour sets are at the top, the movement is at the end |
+| `app/globals.css` | All styles. The three colour sets are at the top, the movement is at the end |
 | `lib/fields.js` | The one list of all fields and their types |
 | `lib/items.js`, `lib/backup.js` | Saving, trash, backup |
 | `tests` | Automatic tests |

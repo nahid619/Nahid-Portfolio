@@ -30,7 +30,7 @@ export default function Path({ jobs }) {
           </button>
         ))}
       </div>
-      <article id="job" role="tabpanel" aria-labelledby={`job-${at}`} className="job card brief"><JobText job={job} brief onMore={() => setReading(true)} /></article>
+      <div id="job" role="tabpanel" aria-labelledby={`job-${at}`} className="job card brief"><JobText job={job} brief onMore={() => setReading(true)} /></div>
       <Dialog open={reading} onClose={() => setReading(false)} label={job.role}>{reading && <div className="job-full"><JobText job={job} as="h2" /></div>}</Dialog>
     </div>
   );

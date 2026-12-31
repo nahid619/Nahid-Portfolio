@@ -107,7 +107,7 @@ export default function Profile({ say, onDirty, onLook }) {
             </div>
           </section>
         </div>
-        <aside className="a-see">
+        <aside className="a-see" aria-label="Preview">
           <h2>How visitors see it</h2>
           <div inert className="a-first">
             <span className="portrait">{saved.profileImageUrl && <span className="portrait-in"><Pic src={saved.profileImageUrl} fill sizes="140px" /></span>}</span>
