@@ -6,7 +6,7 @@ import IconPic from "./IconPic";
 export function SkillFace({ skill: s }) {
   return (
     <>
-      <span className={s.tone === "light" ? "skill-pic on-dark" : "skill-pic"}><IconPic src={s.iconUrl} size={34} letters={s.name.replace(/[^\p{L}\p{N}+#]/gu, "").slice(0, 2)} /></span>
+      <span className="skill-pic" data-tone={s.tone || "unknown"}><IconPic src={s.iconUrl} size={34} letters={s.name.replace(/[^\p{L}\p{N}+#]/gu, "").slice(0, 2)} /></span>
       {s.name}
     </>
   );

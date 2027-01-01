@@ -182,8 +182,15 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .social { display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 10px; color: var(--text); text-decoration: none; }
 .social-pic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 9px; background: #fff; color: #0a2d33; border: 1px solid var(--line); overflow: hidden; }
 .social-pic img { width: 22px; height: 22px; object-fit: contain; }
-.social-pic.on-dark, .skill .on-dark, [data-theme="light"] .skill .on-dark { background: var(--tile); color: #fff; }
-.skill .on-dark b { color: #fff; }
+/* A logo in the dark theme: dark tile and a thin light edge, so every logo can be read and keeps its own colours.
+   data-tone comes from lib/tone.js. A black logo turns white there. In the light theme only a white logo gets the dark tile. */
+[data-theme="dark"] [data-tone], [data-theme="light"] [data-tone="light"], [data-theme="light"] .skill [data-tone="light"] { background: var(--tile); color: #fff; }
+[data-theme="dark"] [data-tone] img { filter: drop-shadow(0 0 0.6px #fff) drop-shadow(0 0 0.6px #fff) drop-shadow(0 0 0.6px rgb(255 255 255 / 0.8)); }
+[data-theme="dark"] [data-tone="light"] img { filter: none; }
+[data-theme="dark"] [data-tone="dark"] img { filter: brightness(0) invert(1); }
+[data-theme="dark"] [data-tone] b, [data-theme="light"] [data-tone="light"] b, [data-theme="light"] .skill [data-tone="light"] b { color: #fff; }
+/* An unknown profile icon was made for the dark site from before, so it is most likely white */
+[data-theme="light"] .social-pic[data-tone="unknown"] { background: var(--tile); color: #fff; }
 .social-pic b { font-size: 0.85rem; }
 .social:hover .social-pic { border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
 .social.named:hover { text-decoration: underline; }
@@ -249,7 +256,8 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .job-time b { display: block; color: var(--text); font-size: 1.05rem; }
 .logo { position: relative; width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: #fff; }
 .logo img { object-fit: contain; }
-.logo.on-dark { background: var(--tile); }
+[data-theme="dark"] .logo { border: 1px solid var(--line); }
+[data-theme="dark"] .logo img { padding: 5px; }
 .points { display: grid; gap: 0.6rem; max-width: 82ch; color: var(--soft); }
 .points li { position: relative; padding-left: 1.4rem; }
 .points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--main); rotate: 45deg; }
@@ -271,7 +279,9 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .project { position: relative; display: flex; flex-direction: column; overflow: hidden; transition: border-color 0.15s; }
 .project:hover { border-color: var(--main); }
 .project-pic { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--card-2); overflow: hidden; }
-.project-pic img { object-fit: cover; }
+/* The whole picture always shows, whatever its shape. The room around it is filled by a blurred copy. */
+.project-pic img { object-fit: contain; }
+.project-pic .pic-back { object-fit: cover; filter: blur(22px) brightness(0.72); scale: 1.25; }
 .project-none { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; font: 700 1.3rem/1.2 var(--head), sans-serif; color: var(--faint); }
 .project-body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.15rem 1.25rem 1.25rem; flex: 1; }
 .project h3 button { all: unset; cursor: pointer; }
@@ -374,7 +384,6 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .details { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: clamp(1.5rem, 3vw, 2.75rem); }
 .details-side { display: grid; gap: 1.1rem; align-content: start; }
 .details-side .project-pic, .details-side .cert-pic { border-radius: 10px; }
-.details-side .project-pic img { object-fit: contain; }
 .details-side .btn { justify-self: start; }
 .details-text { display: grid; gap: 0.75rem; align-content: start; }
 .details-text h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); padding-right: 3rem; }
@@ -521,7 +530,7 @@ html.lenis, html.lenis body { height: auto; }
       .many .step:nth-child(even) { animation-range: entry 110% entry 160%; }
     }
     .preview .project, .part.first .project { animation: lift linear both; animation-timeline: view(); animation-range: entry 0px entry 300px; }
-    .preview .project-pic img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px cover 60%; }
+    .preview .project-pic img:not(.pic-back) { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px cover 35%; }
     .skills:not(.picked) .skill { animation: pop linear both; animation-timeline: view(); animation-range: entry 0px entry 150px; }
     .hero .portrait { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
     .read { display: block; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--main); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
@@ -531,7 +540,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes lift { from { transform: translateY(70px) scale(0.96); } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.9); } }
-@keyframes settle { from { scale: 1.14; } }
+@keyframes settle { from { scale: 0.9; } } /* never above 1: that would cut the sides */
 @keyframes fill { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px); } }
 @keyframes drift { to { transform: translateY(70px); } }
 @keyframes read { from { transform: scaleX(0); } }

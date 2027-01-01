@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { unmark } from "@/lib/points";
 import Dialog from "./Dialog";
 import Icon from "./Icons";
 import Pic from "./Pic";
@@ -27,7 +28,7 @@ function Links({ project, big = false }) {
 function Picture({ project, sizes, label }) {
   return (
     <span className="project-pic">
-      {project.projectImageUrl ? <Pic src={project.projectImageUrl} alt={label ? project.title : ""} fill sizes={sizes} /> : <span className="project-none" aria-hidden="true">{project.title}</span>}
+      {project.projectImageUrl ? <><Pic src={project.projectImageUrl} className="pic-back" aria-hidden="true" fill sizes="64px" /><Pic src={project.projectImageUrl} alt={label ? project.title : ""} fill sizes={sizes} /></> : <span className="project-none" aria-hidden="true">{project.title}</span>}
     </span>
   );
 }
@@ -40,7 +41,7 @@ export function Card({ project, lead, onOpen }) {
         <h3><button type="button" onClick={onOpen} aria-haspopup="dialog">{project.title}</button></h3>
         {project.impact && <p className="impact">{project.impact}</p>}
         <p className="project-text">{project.description}</p>
-        {lead && project.highlights.length > 0 && <ul className="ticks">{project.highlights.slice(0, 3).map(h => <li key={h}><Icon name="check" size={16} /><span>{h}</span></li>)}</ul>}
+        {lead && project.highlights.length > 0 && <ul className="ticks">{project.highlights.slice(0, 3).map(h => <li key={h}><Icon name="check" size={16} /><span>{unmark(h)}</span></li>)}</ul>}
         <Tags items={project.techStack} most={lead ? 8 : 4} />
         <div className="row project-links"><Links project={project} /></div>
       </div>
@@ -61,7 +62,7 @@ function Details({ project: p, label }) {
         <p className="faint">{[label, p.date].filter(Boolean).join(", ")}</p>
         {p.impact && <p className="impact">{p.impact}</p>}
         {p.description && <p className="prose">{p.description}</p>}
-        {p.highlights.length > 0 && <><h3>Highlights</h3><ul className="ticks">{p.highlights.map(h => <li key={h}><Icon name="check" size={16} />{h}</li>)}</ul></>}
+        {p.highlights.length > 0 && <><h3>Highlights</h3><ul className="ticks">{p.highlights.map(h => <li key={h}><Icon name="check" size={16} />{unmark(h)}</li>)}</ul></>}
         {p.challenges && <><h3>Challenges and learnings</h3><p className="prose">{p.challenges}</p></>}
       </div>
     </div>
