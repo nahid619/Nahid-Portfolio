@@ -444,7 +444,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 @media (max-width: 37.5em) { .header-end > a:nth-of-type(n + 3) { display: none; } }
 @media (max-width: 20em) { .footer-links { grid-template-columns: 1fr; } }
 @media (min-width: 50.001em) and (max-width: 68em) {
-  .path.many { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.5rem; }
+  .path.many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .many .step, .many .step:first-child, .many .step:not(:first-child) { clip-path: none; margin: 0; border-radius: 12px; padding: 0.7rem 1rem; }
 }
 
@@ -509,7 +509,17 @@ html.lenis, html.lenis body { height: auto; }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0px entry 100px) {
     .part h2, .part.band .tabs, .job, .cert-lead, .cert, .about .prose, .school > li, .reach, .form, .part .see-all { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 170px; }
-    .path { animation: fill linear both; animation-timeline: view(); animation-range: entry 40px entry 420px; }
+    .path { animation: fill linear both; animation-timeline: view(); animation-range: entry 40px entry min(420px, 42vh); }
+    /* Below each other, every job has its own start, so the oldest grows first and the newest last */
+    @media (max-width: 50em) {
+      .path { animation: none; }
+      .step { animation: fill linear both; animation-timeline: view(); animation-range: entry 80% entry 180%; }
+    }
+    @media (min-width: 50.001em) and (max-width: 68em) {
+      .path.many { animation: none; }
+      .many .step { animation: fill linear both; animation-timeline: view(); animation-range: entry 60% entry 110%; }
+      .many .step:nth-child(even) { animation-range: entry 110% entry 160%; }
+    }
     .preview .project, .part.first .project { animation: lift linear both; animation-timeline: view(); animation-range: entry 0px entry 300px; }
     .preview .project-pic img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px cover 60%; }
     .skills:not(.picked) .skill { animation: pop linear both; animation-timeline: view(); animation-range: entry 0px entry 150px; }
